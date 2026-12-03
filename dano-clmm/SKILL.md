@@ -126,7 +126,8 @@ reward account. Do not ask the user for them.
   to the pool, not to the user. Use `0` only when the balance reads zero.
 - `amount_out`: the exact token Y output for `amount_in` (dependency
   `swap-quote`), quoted from the current pool UTxO with `staking_reward`
-  added to reserve X. The pool accepts only this exact amount: one unit more
+  added to reserve X: pass `staking_ref` to the quote, or it leaves the
+  reward out. The pool accepts only this exact amount: one unit more
   or less fails. It is not a minimum. Ask the user for the least they accept,
   and stop when the quote is below it.
 
@@ -173,9 +174,11 @@ Derive these from the values above; do not ask the user for them.
   the pool's current UTxO and its staking reward the pool would reject the
   transaction."
 - `swap-quote`: computed with the Danogo CLMM SDK's `calculateSwapOut` from
-  the same pool UTxO as `pool_ref`. When it cannot be computed, say: "I can't
-  compute the exact amount the pool pays out, and the pool accepts only that
-  exact amount, so I won't guess it."
+  the same pool UTxO as `pool_ref`, with `staking_ref` as the pool's
+  `stakingOutRef`; without it the SDK quotes as if the staking reward were
+  zero, and the pool rejects that amount whenever the reward is not. When it
+  cannot be computed, say: "I can't compute the exact amount the pool pays
+  out, and the pool accepts only that exact amount, so I won't guess it."
 - `chain-time`: the current slot from a chain explorer or the user's wallet,
   and the Danogo epoch from the Danogo CLMM SDK's `getEpoch`. When it cannot
   be obtained, say: "I can't read the current slot and Danogo epoch, so I
