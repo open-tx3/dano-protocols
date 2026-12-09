@@ -1,10 +1,11 @@
 [protocol]
 name = "dano-clmm"
 scope = "open-tx3"
-version = "0.1.0"
+version = "0.1.1"
 description = "Danogo concentrated-liquidity pool (CLMM) — one swap through one pool"
 main = "main.tx3"
 readme = "README.md"
+skill = "SKILL.md"
 repository = "https://github.com/open-tx3/dano-protocols"
 
 [ledger]

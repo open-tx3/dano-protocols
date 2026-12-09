@@ -18,7 +18,7 @@ Source: [`dano-finance/clmm-sdk@0416dc1`](https://github.com/dano-finance/clmm-s
 [curve](https://github.com/dano-finance/clmm-sdk/blob/0416dc1f3531ce77eec7664ea3947f192a3aca40/src/utils.ts#L18-L117),
 [redeemer](https://github.com/dano-finance/clmm-sdk/blob/0416dc1f3531ce77eec7664ea3947f192a3aca40/src/redeemer.ts#L36-L125),
 [preprod constants](https://github.com/dano-finance/clmm-sdk/blob/0416dc1f3531ce77eec7664ea3947f192a3aca40/src/constants.ts#L11-L17).
-Tagged release source: [`v0.1.0`](https://github.com/open-tx3/dano-protocols/tree/v0.1.0/dano-clmm)
+Tagged release source: [`v0.1.1`](https://github.com/open-tx3/dano-protocols/tree/v0.1.1/dano-clmm)
 (the tag is created when the version is published).
 
 ## Operation
@@ -28,6 +28,10 @@ Tagged release source: [`v0.1.0`](https://github.com/open-tx3/dano-protocols/tre
 | `swap_single_pool` | preprod | Spends the pool UTxO and recreates it with `amount_in` + swap fee + `staking_reward` more lovelace and `amount_out` less token Y, updates the pool datum, and pays `amount_out` token Y to the trader. Runs the pool validator (spend), its withdraw-zero swap check, and the pool's staking script. |
 
 Only the trader signs. The pool is checked by script, not by a key.
+
+`swap_single_pool` is the protocol's documented operation:
+[`invoke-args/swap_single_pool.json`](invoke-args/swap_single_pool.json) is
+the argument shape used on preprod.
 
 The pool validator accepts only the exact curve output for `amount_in`, so
 `amount_out` is the SDK quote (`calculateSwapOut`), not a minimum. The SDK's
@@ -128,7 +132,7 @@ transaction this interface builds.
 ## Use it
 
 ```bash
-trix use open-tx3/dano-clmm:0.1.0
+trix use open-tx3/dano-clmm:0.1.1
 ```
 
 | Language | Package | Generate the client |
@@ -146,8 +150,8 @@ To build the unsigned transaction from this directory:
 trix invoke --profile preprod --skip-submit --args-json-path invoke-args/swap_single_pool.json
 ```
 
-The protocol guide, Fluent tools and Skill for this version are linked here
-when they are published.
+The consumption skill for AI assistants, [`SKILL.md`](SKILL.md), ships in the
+published artifact as its skill layer.
 
 ## Checks
 
